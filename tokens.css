@@ -1,0 +1,40 @@
+/* Палитра «чернила и наклейки»: ультрамарин вместо чёрного и четыре яркие краски. */
+:root {
+  --ink: #1b1464;
+  --ink-soft: #626091;
+  --paper: #e9edf9;
+  --sheet: #ffffff;
+  --line: #d6dbef;
+  --blue: #2f37f5;
+  --coral: #ff5a36;
+  --lemon: #ffd23f;
+  --mint: #19c59f;
+  --pink: #ff3d6e;
+  --accent: var(--blue);
+  --on-accent: #ffffff;
+  --field: #f1f3fc;
+  --display: 'Unbounded Variable', system-ui, sans-serif;
+  --body: 'Golos Text Variable', system-ui, sans-serif;
+  --pop: 4px 4px 0 var(--ink);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --ink: #eceeff;
+  --ink-soft: #a2a1d0;
+  --paper: #100e33;
+  --sheet: #1a1749;
+  --line: #312d6e;
+  --blue: #5961ff;
+  --field: #252160;
+  --pop: 4px 4px 0 #05041a;
+  color-scheme: dark;
+}
+
+/* Цвета чатов и историй */
+.theme-blue { --accent: var(--blue); --on-accent: #fff; }
+.theme-coral { --accent: #f0461f; --on-accent: #fff; }
+.theme-mint { --accent: #19c59f; --on-accent: #10103f; }
+.theme-lemon { --accent: #ffd23f; --on-accent: #1b1464; }
+.theme-grape { --accent: #7a3cf0; --on-accent: #fff; }
+.theme-night { --accent: #2a2466; --on-accent: #fff; }

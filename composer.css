@@ -1,0 +1,67 @@
+.composer { background: var(--sheet); border-top: 2px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.composer__row { display: flex; align-items: flex-end; gap: 6px; padding: 10px 12px; }
+.composer__context { display: flex; align-items: center; gap: 10px; padding: 0 16px; overflow: hidden; }
+.composer__context > div { flex: 1; min-width: 0; display: flex; flex-direction: column; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--accent); font-size: 0.88rem; }
+.composer__context span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-soft); }
+.composer__field { flex: 1; min-width: 0; display: flex; align-items: flex-end; border-radius: 24px; background: var(--field); border: 2px solid transparent; }
+.composer__field:focus-within { border-color: var(--accent); }
+.composer__field textarea:not(#_) { background: transparent; border: 0; padding: 9px 4px 9px 16px; display: block; }
+.composer__field .icon-btn { width: 40px; height: 40px; }
+.composer__attach, .composer__effects { position: relative; }
+.composer__rec { display: flex; gap: 2px; }
+
+.fan { position: absolute; bottom: calc(100% + 14px); left: 0; z-index: 8; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fan label, .fan button { display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 99px; background: var(--sheet); border: 2px solid var(--ink); box-shadow: var(--pop); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.fan span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; }
+
+.menu { position: absolute; z-index: 8; background: var(--sheet); border: 2px solid var(--ink); border-radius: 18px; box-shadow: var(--pop); padding: 5px; min-width: 150px; }
+.menu--up { bottom: calc(100% + 10px); right: 0; transform-origin: bottom right; }
+.menu button { width: 100%; }
+
+.recbar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 99px; background: var(--field); font-variant-numeric: tabular-nums; }
+.recbar__wave { flex: 1; min-width: 0; display: flex; justify-content: flex-end; align-items: center; gap: 3px; height: 28px; overflow: hidden; }
+.recbar__wave i { width: 3px; flex: none; height: calc(var(--h) * 100%); border-radius: 99px; background: var(--accent); }
+.rec-dot { display: inline-block; width: 11px; height: 11px; flex: none; border-radius: 50%; background: #f23a3a; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.circle-rec { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: rgb(16 12 62 / 0.88); color: #fff; }
+.circle-rec__lens { position: relative; width: min(340px, 78vw); aspect-ratio: 1; }
+.circle-rec__lens video { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; scale: -1 1; background: #000; }
+.circle-rec__lens circle { stroke: var(--coral); }
+.circle-rec__time { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.circle-rec__buttons { display: flex; gap: 40px; }
+
+.panel { overflow: hidden; border-top: 2px solid var(--line); display: flex; flex-direction: column; max-height: 45dvh; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: none; }
+.tabs button { position: relative; padding: 8px 14px; font-weight: 600; white-space: nowrap; color: var(--ink-soft); }
+.tabs button[aria-selected='true'] { color: var(--ink); }
+.tabs i { position: absolute; left: 12px; right: 12px; bottom: 1px; height: 4px; border-radius: 99px; background: var(--coral); }
+.panel__body { flex: 1; overflow-y: auto; padding: 10px 12px; }
+.panel__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.panel__grid > button, .panel__add, .panel__mine { aspect-ratio: 1; }
+.panel__add { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--ink-soft); border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
+.panel__mine { position: relative; }
+.panel__mine > button:first-child { width: 100%; height: 100%; }
+.panel__mine img { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+.panel__remove { position: absolute; top: -2px; right: -2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--sheet); }
+.panel__emoji { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); }
+.panel__emoji button { font-size: 1.6rem; height: 42px; text-align: center; border-radius: 10px; }
+.panel__emoji button:hover { background: var(--field); }
+
+.doodle { display: block; width: 100%; aspect-ratio: 1; border: 2px solid var(--line); border-radius: 18px; background: #fff; touch-action: none; cursor: crosshair; }
+.doodle__tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.doodle__tools input { flex: 1; min-width: 80px; accent-color: var(--blue); }
+.swatch { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--accent); border: 2px solid var(--sheet); box-shadow: 0 0 0 1.5px var(--line); transition: scale 0.15s; }
+.swatch.is-on { box-shadow: 0 0 0 3px var(--ink); scale: 1.12; }
+.themes { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 0.92rem; }
+.themes > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips > span { width: 100%; font-weight: 600; font-size: 0.92rem; }
+.chips button { min-width: 40px; padding: 4px 10px; border-radius: 99px; border: 2px solid var(--line); text-align: center; }
+.chips button.is-on { border-color: var(--blue); background: var(--field); }
+.picker { list-style: none; margin: 0; padding: 0; max-height: 38dvh; overflow-y: auto; }
+.picker button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 6px; border-radius: 14px; }
+.picker button:hover { background: var(--field); }
+.picker button > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.picker small { color: var(--ink-soft); }
+.picker i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; }

@@ -1,0 +1,43 @@
+.incoming { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 0; right: 0; z-index: 80; margin: 0 auto; width: min(480px, calc(100% - 20px)); display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 32px; background: #1b1464; color: #fff; border: 2.5px solid #fff; box-shadow: 6px 8px 0 rgb(11 9 48 / 0.4); }
+.incoming__who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.incoming__who > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.incoming__who b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.incoming__who small { opacity: 0.75; }
+.incoming .icon-btn--big { width: 54px; height: 54px; }
+
+.call { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #1b1464; color: #fff; }
+.call__head { display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top)) 18px 6px; }
+.call__head > span { display: flex; flex-direction: column; }
+.call__head b { font: 800 1.2rem var(--display); }
+.call__head small { opacity: 0.75; font-variant-numeric: tabular-nums; }
+.call__grid { flex: 1; min-height: 0; display: grid; gap: 10px; padding: 10px; grid-auto-rows: 1fr; }
+.call__grid--2 { grid-template-columns: 1fr 1fr; }
+.call__grid--3, .call__grid--4 { grid-template-columns: 1fr 1fr; }
+.call__grid--5, .call__grid--6 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) {
+  .call__grid--2 { grid-template-columns: 1fr; }
+  .call__grid--5, .call__grid--6 { grid-template-columns: 1fr 1fr; }
+}
+.call__controls { display: flex; justify-content: center; gap: 16px; padding: 12px 12px calc(22px + env(safe-area-inset-bottom)); }
+.call__controls .icon-btn:not(.icon-btn--danger) { background: rgb(255 255 255 / 0.14); }
+.call__controls .icon-btn.is-off, .call__controls .icon-btn.is-on { background: #fff; color: #1b1464; }
+
+.tile { --level: 0; position: relative; display: grid; place-items: center; overflow: hidden; min-height: 0; border-radius: 28px; background: #2a2389; box-shadow: inset 0 0 0 calc(var(--level) * 7px) var(--mint); }
+.tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile video.is-hidden { width: 1px; height: 1px; opacity: 0; }
+.tile video.is-mirror { scale: -1 1; }
+.tile__voice { position: relative; isolation: isolate; display: grid; place-items: center; }
+.blob { position: absolute; z-index: -1; width: 150px; height: 150px; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; animation: spin 7s linear infinite; }
+.blob--a { background: var(--coral); scale: calc(0.82 + var(--level) * 0.75); }
+.blob--b { background: var(--lemon); scale: calc(0.8 + var(--level) * 0.45); animation-duration: 5s; animation-direction: reverse; }
+.tile__name { position: absolute; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 99px; background: rgb(11 9 48 / 0.65); font-size: 0.85rem; font-weight: 600; }
+
+/* Свёрнутый звонок: маленькое окошко, чтобы можно было переписываться. */
+.call--mini { inset: auto 14px 90px auto; width: 230px; height: 190px; border-radius: 28px; border: 2.5px solid #fff; box-shadow: 6px 8px 0 rgb(11 9 48 / 0.4); clip-path: none !important; }
+.call--mini .call__head { padding: 8px 10px 0 14px; }
+.call--mini .call__head b { font-size: 0.85rem; }
+.call--mini .call__grid { padding: 6px; grid-template-columns: 1fr; cursor: pointer; }
+.call--mini .tile:not(:first-child) { display: none; }
+.call--mini .tile .avatar { scale: 0.5; }
+.call--mini .blob { width: 70px; height: 70px; }
+.call--mini .call__controls { display: none; }
